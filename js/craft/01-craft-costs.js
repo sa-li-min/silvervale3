@@ -1,0 +1,7 @@
+// A006-01 CRAFT COSTS
+function needBase(r){return r.n===0&&r.need2?r.n2:r.n}
+function needMatName(r){return r.n===0&&r.need2?r.need2:r.need}
+function directKeyFor(r,tier,qual){return needMatName(r)+" T"+tier+" - "+qual}
+function craftCosts(r,tier,qual){let directKey=directKeyFor(r,tier,qual);let directHave=S.inv[directKey]||0;if(directHave>=needBase(r)){return[{key:directKey,qty:needBase(r),label:"",path:"direct"}]}if(qual==="Low"){for(let q of QUALITY_ORDER){let k=needMatName(r)+" T"+tier+" - "+q;if((S.inv[k]||0)>=needBase(r))return[{key:k,qty:needBase(r),label:"",path:"direct"}]}return[{key:directKey,qty:needBase(r),label:"",path:"direct"}]}return[{key:r.name+" T"+tier+" - "+prevQual(qual),qty:UPGRADE_RATIO,label:"",path:"upgrade"}]}
+function totalFromLow(r,qual){let idx=QUALITY_ORDER.indexOf(qual);let lowItems=Math.pow(UPGRADE_RATIO,idx);let rawTotal=lowItems*needBase(r);return{lowItems,rawTotal,mat:needMatName(r)}}
+function canCraftNow(r,tier,qual){let directHave=S.inv[directKeyFor(r,tier,qual)]||0;if(directHave>=needBase(r))return{ok:true,path:"direct",key:directKeyFor(r,tier,qual),qty:needBase(r)};if(qual==="Low"){for(let q of QUALITY_ORDER){let k=needMatName(r)+" T"+tier+" - "+q;if((S.inv[k]||0)>=needBase(r))return{ok:true,path:"direct",key:k,qty:needBase(r)}}return{ok:false}}let prevKey=r.name+" T"+tier+" - "+prevQual(qual);if((S.inv[prevKey]||0)>=UPGRADE_RATIO)return{ok:true,path:"upgrade",key:prevKey,qty:UPGRADE_RATIO};return{ok:false}}

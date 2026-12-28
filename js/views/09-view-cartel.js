@@ -1,0 +1,2 @@
+// A008-09 VIEW CARTEL
+function viewCartel(){return backBtn()+`<div class="card"><h2>👑 Cartel — ${S.tier>=4?"UNLOCKED":"LOCKED"}</h2>${S.tier>=4?`<p>Weekly Contested Item: <b>Cloth</b></p><button onclick="toast('Contribution recorded. +10 points')">Contribute 10x Cloth</button>`:`<p class="muted">Unlocks at Tier 4. Tier: ${S.tier}/4</p><div class="bar"><i style="width:${S.tier/4*100}%"></i></div>`}</div></div>`}

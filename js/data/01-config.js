@@ -1,0 +1,2 @@
+// A001-01 CONFIG
+const ALL_TIERS=[0,1,2,3,4,5,6,7];const MAP_SIZE=25;

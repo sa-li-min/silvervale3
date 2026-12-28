@@ -1,0 +1,4 @@
+// A001-03 BUILDINGS + WORKSHOP
+const BUILDINGS=[{name:"Bank",icon:"🏦",sub:"Storage • 1000",tab:"bank",pos:"left:30%;top:38%"},{name:"Workshop x4",icon:"🏭",sub:"Wood / Iron / Leather / Cloth",tab:"workshop",pos:"left:70%;top:38%"},{name:"Home",icon:"🏠",sub:"Stable + Garden",tab:"avatar",pos:"left:30%;top:62%"},{name:"Craft x6",icon:"🧵",sub:"Sew / Shoes / Bags / Iron / Cooking / Alchemy",tab:"craft",pos:"left:70%;top:62%"},{name:"Cartel",icon:"👑",sub:"Tier 4+",tab:"cartel",pos:"left:50%;top:78%"}];
+const WORKSHOP={Wood:"Planks",Cotton:"Cloth",Iron:"Ingot","Raw Hide":"Finished Leather",Fish:"Dried Fish",Herb:"Herb Powder"};
+const HASIL_NAMES=new Set([...Object.keys(WORKSHOP),...Object.values(WORKSHOP)]);const UPGRADE_RATIO=10;const QUALITY_ORDER=["Low","Middle","High","Rare"];const BANK_LIMIT=1000;
