@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KARTEL: Silvervale</title>
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<header><h1>🏰 KARTEL: Silvervale</h1><div class="stat-row"><span class="pill pill-display">⚡ <b id="stamina">0</b>/100</span><span class="pill pill-display">⭐ <b id="tier">0</b></span><button class="pill pill-click" id="nav-bag" onclick="goTo('bag')">🎒 <b id="bagCount">0</b>/60</button><button class="pill pill-click" id="nav-avatar" onclick="goTo('avatar')">🧍 Avatar</button><span class="pill pill-display">🪙 <b id="silver">0</b></span></div></header>
+<main><div class="card"><b>👋 Welcome to Silvervale</b><div class="muted">Gather → Workshop → Craft → Sell</div><div class="bar" style="margin-top:8px"><i id="xpBar" style="width:10%"></i></div><div class="muted" id="quest">Daily Quest: Gather 15 Cotton</div></div><div id="view"></div><div class="card"><b>📜 Activity Log</b><div class="log" id="log"></div><div class="row"><button class="secondary" onclick="rest()">😴 Rest (+30 Stamina, -10 Silver)</button><button class="secondary" onclick="resetGame()">🔄 Reset Save</button></div></div></main>
+<div id="toast"></div><div class="modal-overlay" id="craftModal" onclick="if(event.target===this) closeCraftModal()"><div class="modal"><div class="m-icon" id="modalIcon">✅</div><h3 id="modalTitle">Item Crafted</h3><div class="m-sub" id="modalSub"></div><div id="modalEquipWrap"></div><button onclick="viewCraftedInBag()">View in Bag →</button><button class="secondary" onclick="closeCraftModal()">Close</button></div></div>
+<script src="js/data/01-config.js"></script>
+<script src="js/data/02-maps.js"></script>
+<script src="js/data/03-buildings-workshop.js"></script>
+<script src="js/data/04-recipes.js"></script>
+<script src="js/data/05-prices-icons.js"></script>
+<script src="js/data/06-categories.js"></script>
+<script src="js/02-map.js"></script>
+<script src="js/03-state.js"></script>
+<script src="js/04-inventory.js"></script>
+<script src="js/05-gather-workshop.js"></script>
+<script src="js/craft/01-craft-costs.js"></script>
+<script src="js/craft/02-craft-suggest.js"></script>
+<script src="js/craft/03-craft-preview.js"></script>
+<script src="js/craft/04-craft-equip.js"></script>
+<script src="js/07-market.js"></script>
+<script src="js/views/01-view-map.js"></script>
+<script src="js/views/02-view-gather.js"></script>
+<script src="js/views/03-view-workshop.js"></script>
+<script src="js/views/04-view-craft.js"></script>
+<script src="js/views/05-view-bag.js"></script>
+<script src="js/views/06-view-bank.js"></script>
+<script src="js/views/07-view-market.js"></script>
+<script src="js/views/08-view-avatar.js"></script>
+<script src="js/views/09-view-cartel.js"></script>
+<script src="js/09-main.js"></script>
+</body></html>
